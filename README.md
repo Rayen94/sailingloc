@@ -200,6 +200,17 @@ SERVER_URL=http://localhost:5000
 - Textes : accents corrigés dans les messages du site, des e-mails et de la facture PDF.
 - Maintenance : Dependabot, audit de sécurité dans l'intégration continue, modèles de tickets GitHub.
 
+## Mise à jour de sécurité (décembre 2026)
+
+- Le 01/12/2026, l'audit de sécurité de l'intégration continue bloquait sur de nouvelles failles de gravité haute ou critique.
+- Serveur : Mongoose 8.24.12 et cross-spawn 7.1.2.
+- Site : React Router 7.18.7 (ses failles n'étaient corrigées que dans la version 7), cross-spawn 7.1.2.
+- Résultat : `npm audit --omit=dev --audit-level=high` ne trouve plus aucune faille haute ou critique,
+  côté serveur comme côté site. Restent quelques failles « modérées » sans correctif compatible (glob,
+  minimatch, i18next), qui ne bloquent pas l'intégration continue.
+- Tests relancés après la mise à jour : 60 tests serveur, 19 tests Vitest, 13 tests E2E sur Chromium,
+  lint, vérification du format et construction du site, tous réussis.
+
 ## Commandes de validation
 
 ```powershell

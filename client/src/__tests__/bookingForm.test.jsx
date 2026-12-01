@@ -19,7 +19,7 @@ const boat = { _id: 'b1', title: 'Hanse 455', pricePerDay: 250, unavailableDates
 
 const renderForm = () =>
   render(
-    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter>
       <BookingForm boat={boat} />
     </MemoryRouter>
   );
