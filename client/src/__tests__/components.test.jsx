@@ -31,7 +31,7 @@ describe('Composants', () => {
   test('la carte bateau mène à la fiche et décrit sa photo pour les lecteurs d’écran', async () => {
     await i18n.changeLanguage('fr');
     render(
-      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter>
         <BoatCard boat={boat} />
       </MemoryRouter>
     );
