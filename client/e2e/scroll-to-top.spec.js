@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test';
 
+// On relance le défilement à chaque essai : sur Safari (WebKit), la page peut encore
+// grandir pendant le chargement, et un seul défilement fait trop tôt reste à 0.
 const scrollToBottom = async (page) => {
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+        return window.scrollY;
+      })
+    )
+    .toBeGreaterThan(100);
 };
 
 const expectAtTop = async (page) => {
@@ -46,10 +54,10 @@ test('boat detail navigation scrolls to top', async ({ page }) => {
   });
 
   await page.goto('/boats', { waitUntil: 'domcontentloaded' });
-  await scrollToBottom(page);
-
   const firstBoatLink = page.locator('a[href^="/boats/"]').first();
   await expect(firstBoatLink).toBeVisible();
+  await scrollToBottom(page);
+
   await firstBoatLink.click();
   await expect(page).toHaveURL(/\/boats\/[^/]+$/);
   await expectAtTop(page);
