@@ -210,6 +210,10 @@ SERVER_URL=http://localhost:5000
   minimatch, i18next), qui ne bloquent pas l'intégration continue.
 - Tests relancés après la mise à jour : 60 tests serveur, 19 tests Vitest, 13 tests E2E sur Chromium,
   lint, vérification du format et construction du site, tous réussis.
+- Le 14/12/2026, l'audit a signalé des failles critiques dans le pilote MongoDB utilisé par Mongoose 8.
+  Elles ne sont corrigées que dans le pilote 7.9, donc dans Mongoose 9 : passage à Mongoose 9.13.4.
+  Seul changement dans le code : le hook qui chiffre le mot de passe (`User.js`) n'utilise plus `next()`,
+  que Mongoose 9 ne permet plus. Les 60 tests serveur réussissent.
 
 ## Commandes de validation
 
